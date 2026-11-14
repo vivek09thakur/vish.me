@@ -28,7 +28,6 @@ const socialLinks = {
   devto: `https://dev.to/${socials.devto}`,
 };
 
-// Shared ordering for icon rails/footers; each consumer attaches its own icon.
 const socialNav = [
   { key: "github", href: socialLinks.github, label: "GitHub" },
   { key: "linkedin", href: socialLinks.linkedin, label: "LinkedIn" },

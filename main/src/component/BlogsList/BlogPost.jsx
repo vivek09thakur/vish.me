@@ -1,12 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import PropTypes from "prop-types";
 import { useParams, Link } from "react-router-dom";
 import { m } from "framer-motion";
+import DOMPurify from "dompurify";
 import { FiArrowLeft, FiExternalLink } from "react-icons/fi";
+import { socials } from "../../data";
 import useDocumentMeta from "../../hooks/useDocumentMeta";
 import useFetch from "../../hooks/useFetch";
 import StatusText from "../ui/StatusText";
 import { fadeUp, stagger } from "../../motion";
+
+const ARTICLE_ID = /^\d{1,12}$/;
+const SANITIZE = { USE_PROFILES: { html: true }, FORBID_TAGS: ["style", "form", "input", "button"], FORBID_ATTR: ["style"] };
+
+const sanitize = (markup) => DOMPurify.sanitize(markup ?? "", SANITIZE);
 
 const BackLink = () => (
   <Link
@@ -22,7 +29,12 @@ Centered.propTypes = { children: PropTypes.node.isRequired };
 
 const BlogPost = () => {
   const { id } = useParams();
-  const { data: post, status } = useFetch(`https://dev.to/api/articles/${id}`);
+  const validId = ARTICLE_ID.test(id ?? "");
+  const fetched = useFetch(validId ? `https://dev.to/api/articles/${id}` : null);
+  const ownPost = fetched.data?.user?.username === socials.devto;
+  const post = ownPost ? fetched.data : null;
+  const status = !validId || (fetched.status === "ready" && !ownPost) ? "error" : fetched.status;
+  const body = useMemo(() => sanitize(post?.body_html), [post?.body_html]);
 
   useDocumentMeta({
     title: post ? `${post.title} | Vivek Thakur` : undefined,
@@ -87,7 +99,7 @@ const BlogPost = () => {
       <m.article
         className="blog-content mt-10"
         variants={fadeUp}
-        dangerouslySetInnerHTML={{ __html: post.body_html }}
+        dangerouslySetInnerHTML={{ __html: body }}
       />
 
       <div className="mt-12 pt-6 border-t border-white/10 flex items-center justify-between gap-4 flex-wrap">

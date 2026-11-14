@@ -8,7 +8,6 @@ const requestJson = async (url, signal) => {
   return res.json();
 };
 
-// Tries each URL in order and resolves with the first successful JSON body.
 export const fetchFirst = async (urls, signal) => {
   let lastError;
   for (const url of urls) {
@@ -22,11 +21,6 @@ export const fetchFirst = async (urls, signal) => {
   throw lastError ?? new Error("No URL provided");
 };
 
-/**
- * Fetches JSON from one URL (or the first working URL of a list), aborting on
- * unmount or when the URL changes. `select` maps the raw body to the data you
- * want to keep; it must be referentially stable (module-level or memoised).
- */
 const useFetch = (urlOrUrls, select) => {
   const key = Array.isArray(urlOrUrls) ? urlOrUrls.join("\n") : urlOrUrls;
   const [state, setState] = useState(IDLE);

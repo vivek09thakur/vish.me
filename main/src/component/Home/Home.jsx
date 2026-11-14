@@ -16,7 +16,6 @@ const Typewriter = ({ text }) => {
   const [active, setActive] = useState(true);
   const ref = useRef(null);
 
-  // Pause the loop when the heading is off-screen or the tab is hidden.
   useEffect(() => {
     const el = ref.current;
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting && !document.hidden));

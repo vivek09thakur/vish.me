@@ -13,7 +13,6 @@ import { pop, scaleIn, squishTap, stagger, viewportOnce } from "../../motion";
 const { proxyPath, apiBase, gcpProfileId: profileId, gcpProfileUrl: profileUrl } = badges;
 const githubUser = socials.github;
 
-// Dev proxy first, then the public API as a fallback.
 const urlsFor = (path) => [`${proxyPath}${path}`, `${apiBase}${path}`];
 const GCP_URLS = urlsFor(`/profile/${profileId}`);
 const GH_URLS = urlsFor(`/github/${githubUser}/achievements`);
@@ -21,7 +20,6 @@ const GH_URLS = urlsFor(`/github/${githubUser}/achievements`);
 const pickBadges = (json) => ({ items: json.badges ?? [], count: json.badge_count, memberSince: json.member_since });
 const pickAchievements = (json) => ({ items: json.achievements ?? [] });
 const itemsOf = (data) => data?.items ?? [];
-// Treat a successful response with no items as "empty" so the section shows its empty text.
 const statusOf = ({ status, data }) => (status === "ready" && itemsOf(data).length === 0 ? "empty" : status);
 
 const BadgeCard = ({ href, title, image, tier }) => (

@@ -14,7 +14,6 @@ const BREAKPOINTS = [
 
 const layoutFor = () => BREAKPOINTS.find((b) => window.matchMedia(b.query).matches).layout;
 
-// Only re-renders when the breakpoint changes, not on every resize pixel.
 const useLayout = () => {
   const [layout, setLayout] = useState(layoutFor);
   useEffect(() => {
