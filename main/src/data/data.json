@@ -117,13 +117,21 @@
       "image": "/projects/jern.png"
     },
     "project5": {
+      "name": "Pokémon Team Analyzer",
+      "summary": "Build a Pokémon team and analyse its type coverage, weaknesses, threats and switch-ins — with Showdown paste import, move and item pickers and live recommendations. Fully client-side on PokéAPI data, deployed as a static site on Cloudflare Pages.",
+      "live": "https://pokemon-team-analyzer.pages.dev",
+      "repo": "https://github.com/vivek09thakur/Pokemon-Team-Analyzer",
+      "tags": ["Next.js 16", "TypeScript", "Tailwind CSS v4", "PokéAPI", "Cloudflare Pages"],
+      "image": "/projects/pokemon-team-analyzer.png"
+    },
+    "project6": {
       "name": "LAN-Analysis",
       "summary": "A Python-based local web app with a React.js UI that analyzes a star topology LAN network, providing details on connected devices, bandwidth usage, network interfaces, Wi-Fi, vEthernet, and DNS server information.",
       "repo": "https://github.com/vivek09thakur/LAN-Analysis",
       "tags": ["React.js", "Python", "Flask", "Web APIs"],
       "image": "/projects/lan-analyzer.png"
     },
-    "project6": {
+    "project7": {
       "name": "LearnIT",
       "subtitle": "Open-source book distribution platform",
       "summary": "A platform for distributing and accessing open-source books, enabling users to share and discover educational resources.",
