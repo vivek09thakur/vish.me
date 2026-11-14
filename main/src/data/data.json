@@ -21,7 +21,7 @@
   },
 
   "badges": {
-    "apiBase": "https://dev-badges.vercel.app",
+    "apiBase": "https://dev-badges.vivekthakurcse20509.workers.dev",
     "proxyPath": "/gcp-badges",
     "gcpProfileId": "49e66b41-798d-4bbf-860e-35a9040ac66d",
     "gcpProfileUrl": "https://www.skills.google/public_profiles/49e66b41-798d-4bbf-860e-35a9040ac66d"
@@ -161,10 +161,10 @@
     "sideProject4": {
       "name": "DevBadges API",
       "subtitle": "formerly Google Cloud Skill Boost Badges API",
-      "summary": "Read-only API for showing off a dev profile — Google Cloud Skills Boost badges and GitHub achievements as JSON or embeddable SVG grids, plus a Google weather-card scraper. It powers the badges section on this site.",
-      "live": "https://dev-badges.vercel.app/docs",
+      "summary": "Read-only API for showing off a dev profile — Google Cloud Skills Boost badges and GitHub achievements as JSON or embeddable SVG grids, plus a weather lookup. Runs on Cloudflare Workers and powers the badges section on this site.",
+      "live": "https://dev-badges.vivekthakurcse20509.workers.dev/docs",
       "repo": "https://github.com/vivek09thakur/Dev-Badges-API",
-      "tags": ["Python", "FastAPI", "Pydantic", "Vercel"],
+      "tags": ["JavaScript", "Cloudflare Workers", "HTMLRewriter", "SVG"],
       "image": "/projects/dev-badges.png",
       "icon": "api"
     }

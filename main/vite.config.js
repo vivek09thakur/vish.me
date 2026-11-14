@@ -21,7 +21,7 @@ export default defineConfig({
       "/gcp-badges": {
         target:
           process.env.VITE_SKILLBOOST_API ||
-          "https://dev-badges.vercel.app",
+          "https://dev-badges.vivekthakurcse20509.workers.dev",
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/gcp-badges/, ""),
       },
